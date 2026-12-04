@@ -26,6 +26,16 @@ Den avgjørende forskjellen fra informasjonsoppgaven er:
 
 Det er et utdrag, ikke en komplett Task. Ikke legg til `focus.identifier`, en Questionnaire eller en referanse til Skjemakatalogen for denne varianten. Startadressen er heller ikke OIDC-klientens `redirect_uri`. Se [FHIR Task i Helsenorge-wikien](https://helsenorge.atlassian.net/wiki/spaces/HELSENORGE/pages/742948883).
 
+### Velg hvem som kan utføre oppgaven
+
+Begge kodeeksemplene setter tjenesteområde 3 (Helsehjelp) og lar `KanUtforesAv` stå usatt. Da gjelder Helsenorges standardregler, som kan tillate foreldre og representanter med ordinær eller tildelt fullmakt. Hvis en oppgave bare skal kunne utføres av innbyggeren selv, legg til følgende `Coding` i `Task.meta.security` **ved siden av** tjenesteområdet:
+
+```json
+{ "system": "http://helsenorge.no/fhir/KanUtforesAv", "code": "1" }
+```
+
+Kode 1 begrenser **utførelse**, ikke **innsyn**. Oppgaven og en eventuell svarkopi kan fortsatt være synlige for en representant med rett til innsyn i det aktuelle tjenesteområdet. Utfylleren må håndheve den valgte regelen for oppgaven etter OIDC-innlogging; en gyldig representasjonskontekst alene gir ikke rett til å fylle ut. Se [Oppgaver og representasjon](https://helsenorge.atlassian.net/wiki/spaces/HELSENORGE/pages/3135111169/Oppgaver%2Bog%2Brepresentasjon%2B-%2Bhvem%2Bkan%2Bvise%2Bog%2Butf%2Bre). C#-eksempelet er ikke kompilert i dette repoets Node-baserte CI.
+
 ## 2. Send fra backend med HelseID Oppgave
 
 Se [serverens innsending](../server/app.js) for validering, miljøvalg, kontroll av godkjent start-origin og leveringskontroll før den kaller `client.sendTask(task, correlationId, environment.id)`. [Transportkoden](../server/helseid.js) viser HelseID-token og DPoP-bevis for `POST /oppgave/v1/Task`. HelseID-tilgangen hører hjemme på serveren, ikke i nettleseren.
