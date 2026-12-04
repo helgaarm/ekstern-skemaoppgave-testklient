@@ -7,7 +7,7 @@ Bruk et felles avtalt Test01- eller Test02-oppsett. Opprett en ny forretnings-UU
 | Lokal øving uten nøkler | Skjema, PDF og FHIR JSON virker. Ingen nettbasert innsending, ingen påstått kvittering. |
 | Task med gyldig testmottaker, avsender og URL | Positiv API-respons og riktig oppgave i Helsenorge. Registrer HTTP-status, korrelasjons-ID og forretnings-ID, uten persondata. |
 | Feil fokus / manglende HTTPS / feil start-origin | Lokal validering eller innsending sperres. Ingen utgående POST. |
-| Uthopp med eksisterende Helsenorge-sesjon | Avtalt testutfyller åpner riktig skjema direkte. Status er ikke «Utført» bare fordi lenken åpnes. |
+| Sømløst OIDC-uthopp med eksisterende Helsenorge-sesjon | Start fra oppgaven i Helsenorge, ikke ved å lime inn URL-en. Leverandørens OIDC-flyt ender på den registrerte callbacken, og riktig eksternt skjema åpnes uten ny manuell innlogging. Helsenorges skjemautfyller skal ikke åpnes. Status er ikke «Utført» bare fordi lenken åpnes. Skjema-scope er ikke nødvendig for denne testen. |
 | Representasjon tillatt | OIDC-konteksten samsvarer med oppgaven. Bevar forskjellen på innlogget og representert i UI og dokument. Kontroller også negativt tilfelle uten fullmakt i leverandørens testløsning. |
 | Formidle ferdig svar | Avtalt aktør mottar skjemasvaret fra leverandøren. Bekreft dette separat fra PDF. |
 | PDF med samme Task-ID og person | Skjema API tar imot `DocumentReference`; kontroller «Utført» og riktig, lesbar PDF-kopi. |

@@ -49,7 +49,7 @@ export default function FormExercise({ task, environment, config, taskAccepted }
   return <>
     <div className="page-heading"><div><p className="eyebrow">EKSTERN SKJEMAUTFYLLER</p><h1>Utfylling og PDF-kopi</h1><p>Øv lokalt med et syntetisk svar, eller send innbyggers testkopi til {environment.label}.</p></div></div>
     <section className="card settings-card">
-      <p><strong>Dette er et lokalt øvingsskjema.</strong> Det simulerer utfyllingen, ikke Helsenorge-innlogging eller levering av skjemasvar til helseaktøren. Den godkjente eksterne testløsningen må håndtere begge deler ved ende-til-ende-test.</p>
+      <p><strong>Dette er ei separat øving for PDF-kopien.</strong> Ved faktisk bruk skjer utfyllingen hos leverandøren etter sømløst OIDC-uthopp. Denne øvingen tester ikke uthopp, innlogging eller levering av det egentlige svaret til helseaktøren.</p>
       <p className="wrap"><b>Oppgavens UUID:</b> <code>{id ?? 'Mangler'}</code></p>
       <fieldset disabled={busy || blocked} className="editor-fieldset">
         <div className="field"><label htmlFor="synthetic-answer">Vil du ha mer informasjon om testavtalen?</label>

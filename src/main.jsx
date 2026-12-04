@@ -188,12 +188,13 @@ function App() {
     <div className="shell">
       <aside className="sidebar"><div className="sidebar-label">ARBEIDSOMRÅDE</div><nav aria-label="Hovedmeny">
         <button className={view === 'task' ? 'nav-item active' : 'nav-item'} onClick={() => setView('task')}><Icon name="task" />Ekstern skjemaoppgave</button>
+        <button className={view === 'launch' ? 'nav-item active' : 'nav-item'} disabled={!!busy} onClick={() => setView('launch')}><Icon name="link" />Sømløst uthopp</button>
         <button className={view === 'form' ? 'nav-item active' : 'nav-item'} disabled={!!busy} onClick={() => setView('form')}><Icon name="code" />Utfylling og PDF</button>
         <button className={view === 'connection' ? 'nav-item active' : 'nav-item'} onClick={() => setView('connection')}><Icon name="shield" />Tilkobling<span className={`nav-dot ${config?.auth?.authenticated ? 'connected' : ''}`} /></button>
         <button className={view === 'history' ? 'nav-item active' : 'nav-item'} onClick={() => setView('history')}><Icon name="send" />Innsendinger<span className="nav-count">{history.length}</span></button>
       </nav><div className="sidebar-bottom"><div className="sidebar-card"><span className="small-label">VALGT MILJØ</span><strong>Helsenorge {environment.label}</strong><span>HelseID test · DPoP</span><a href={environment.portalUrl} target="_blank" rel="noreferrer">Åpne Helsenorge {environment.label} <Icon name="link" size={14} /></a></div><a className="docs-link" href="https://helsenorge.atlassian.net/wiki/spaces/HELSENORGE/pages/1758822429" target="_blank" rel="noreferrer">Dokumentasjon <Icon name="link" size={15} /></a><p className="theme-credit">NHN-farger og systemtypografi.<br />Lokal, uavhengig testklient.</p></div></aside>
       <main id="main">
-        <div className="breadcrumb">Helsenorge <span>/</span> {view === 'connection' ? 'Tilkobling' : view === 'history' ? 'Innsendinger' : view === 'form' ? 'Utfylling og PDF' : 'Eksterne skjemaoppgaver'}</div>
+        <div className="breadcrumb">Helsenorge <span>/</span> {view === 'connection' ? 'Tilkobling' : view === 'history' ? 'Innsendinger' : view === 'form' ? 'Utfylling og PDF' : view === 'launch' ? 'Sømløst uthopp' : 'Eksterne skjemaoppgaver'}</div>
         {notice && <div className={`notice ${notice.error ? 'error' : ''}`} role={notice.error ? 'alert' : 'status'}><Icon name={notice.error ? 'info' : 'check'} /><span>{notice.text}</span><button aria-label="Lukk melding" onClick={() => setNotice(null)}>×</button></div>}
         {view === 'task' && <>
           <div className="page-heading"><div><p className="eyebrow">OPPGAVER TIL INNBYGGER</p><h1>Ny ekstern-skjemaoppgave</h1><p>Bygg en FHIR Task og send den til en testinnbygger på Helsenorge.</p></div><button className="button secondary" onClick={() => replace(newTask(), 'Et nytt, tomt utkast er opprettet.')} disabled={!!busy}><Icon name="plus" />Ny oppgave</button></div>
@@ -208,7 +209,7 @@ function App() {
                 {field('instantiatesUri', 'Lenke til ekstern skjemautfyller', { required: true, type: 'url', placeholder: 'https://', hint: 'Bruk godkjent HTTPS-startadresse i test. Bare en ugjennomsiktig oppgavereferanse, aldri fødselsnummer eller token.' })}
                 <div className="field-row">{field('intent', 'Hensikt', { required: true, options: [['proposal', 'Proposal – frivillig påminnelse'], ['plan', 'Plan – knyttet til helsehjelp']] })}{field('status', 'Status ved innsending', { readOnly: true })}</div>
                 {field('reasonCode.text', 'Begrunnelse', { maxLength: 250, placeholder: 'Valgfri begrunnelse for oppgaven' })}
-                <div className="info-panel"><Icon name="info" /><p>Uthopp starter utfyllingen. Åpning er ikke fullføring. Skjemautfylleren leverer svaret til aktøren og sender PDF-kopi til Helsenorge.</p></div>
+                <div className="info-panel"><Icon name="info" /><p>Når innbyggeren åpner oppgaven, starter leverandørens utfyller sømløs OIDC-innlogging mot Helsenorge. Helsenorges egen skjemautfyller brukes ikke.</p></div>
               </>}
               {tab === 1 && <><div className="section-heading"><div><h2>Mottaker og avsender</h2><p>Oppgaven sendes alltid til testpersonen, også ved representasjon.</p></div><span className="step-number">02</span></div>
                 {field('owner.identifier.value', 'Testpersonens fødselsnummer / D-nummer', { required: true, maxLength: 11, placeholder: '11 siffer', hint: `Bruk en testperson som finnes og er aktiv i ${environment.label}.` })}
@@ -255,6 +256,20 @@ function App() {
               <p className="send-note">{config && !environmentReady ? 'Start appen på nytt og last siden på nytt for å aktivere valg av testområde.' : !config?.auth?.configured ? 'Konfigurer HelseID under Tilkobling for å aktivere innsending.' : !launchReady ? 'Legg godkjent start-origin for dette testmiljøet i .env og start appen på nytt.' : deliveryBlocked ? `Oppgaven er allerede sendt eller har ukjent leveringsstatus i ${environment.label}. Kontroller responsen før du oppretter en ny oppgave.` : errors.length ? 'Rett valideringsfeilene før du sender.' : warnings.length ? `${warnings.length} merknad(er) under Kontroll. Kontroller før du sender.` : `Oppgaven sendes først når du trykker Send til ${environment.label}.`}</p>
             </section>
           </aside></div>
+        </>}
+        {view === 'launch' && <>
+          <div className="page-heading"><div><p className="eyebrow">HOVUDFLYT FOR EKSTERN SKJEMAOPPGAVE</p><h1>Sømløst uthopp</h1><p>Innbygger fyller ut skjemaet hos leverandøren, ikke på Helsenorge.</p></div></div>
+          <section className="card settings-card">
+            <h2>Test uthoppet i {environment.label}</h2>
+            <p className="wrap"><b>Startadresse i Task.instantiatesUri:</b> <code>{typeof task.instantiatesUri === 'string' && task.instantiatesUri ? task.instantiatesUri : 'Ikke angitt'}</code></p>
+            <ol className="setup-steps">
+              <li>Opprett oppgaven til en syntetisk testinnbygger med en godkjent HTTPS-startadresse i valgt miljø.</li>
+              <li>Logg inn på Helsenorge og velg åpning fra selve oppgaven. Ikke åpne startadressen direkte for å teste sømløs innlogging.</li>
+              <li>Bekreft at leverandørens OIDC-klient fullfører innloggingen mot Helsenorge og viser riktig skjema uten ny manuell innlogging. Ved representasjon: sjekk både innlogget og representert person.</li>
+            </ol>
+            <div className="info-panel"><Icon name="info" /><p>Denne testklienten kjører ikke OIDC eller callback. Det gjør leverandørens testutfyller. HelseID Oppgave brukes til å sende Task. PDF-retur over Skjema-API-et er en separat test etter utfylling.</p></div>
+            <p><a href={environment.portalUrl} target="_blank" rel="noreferrer">Åpne Helsenorge {environment.label}</a> · <a href="https://helsenorge.atlassian.net/wiki/spaces/HELSENORGE/pages/1420034058" target="_blank" rel="noreferrer">OIDC-veiledning for leverandører</a></p>
+          </section>
         </>}
         <div hidden={view !== 'form'}><FormExercise key={acceptedKey} task={task} environment={environment} config={config} taskAccepted={acceptedTasks.has(acceptedKey)} /></div>
         {/* Keep unsaved connection fields in memory across navigation, including the unload warning. */}

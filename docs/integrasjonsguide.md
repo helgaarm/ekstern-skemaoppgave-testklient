@@ -1,6 +1,6 @@
 # Integrasjonsguide: ekstern skjemaoppgave
 
-Dette er bruksscenariet der **leverandøren eier utfylling og formidling til helseaktøren**, og Helsenorge viser oppgaven og kopien til innbygger. Det er ikke en generisk ekstern Task, og Helsenorge skal ikke distribuere det proprietære skjemasvaret for leverandøren.
+Dette er bruksscenariet der **leverandøren eier utfylling og formidling til helseaktøren**, og Helsenorge viser oppgaven og kopien til innbygger. Det er ikke en generisk ekstern Task. Helsenorge sin egen skjemautfyller og Skjemakatalog brukes ikke i denne flyten. Oppgaven gir innbygger en inngang til leverandørens skjema via sømløst OIDC-uthopp; Helsenorge distribuerer ikke leverandørens proprietære skjemasvar. PDF-kopien er en separat retur etter fullføring.
 
 ```mermaid
 sequenceDiagram
@@ -9,10 +9,12 @@ sequenceDiagram
     participant U as Innbygger / representant
     participant L as Ekstern skjemautfyller
     Aktor->>HN: POST /oppgave/v1/Task (HelseID Oppgave)
-    U->>HN: Åpner skjemaoppgaven
-    HN-->>L: Uthopp til instantiatesUri
-    L->>HN: Helsenorge OIDC, egen klient og innbyggerkontekst
-    L-->>U: Viser avtalt skjema for rett person
+    U->>HN: Velger «Opne skjema»
+    HN-->>U: Nettlesaren navigerer til instantiatesUri
+    U->>L: Opner startadressa til leverandøren
+    L->>HN: Leverandørens OIDC-klient startar autorisasjon
+    HN-->>L: Callback via nettlesaren; leverandøren validerer token
+    L-->>U: Viser rett skjema for rett person
     U->>L: Fyller ut og bekrefter innsending
     L->>Aktor: Formidler svaret i avtalt leverandørflyt
     L->>HN: POST /skjema/v1/DocumentReference (HelseID Skjema)
@@ -36,7 +38,7 @@ Bruk JSON med `Content-Type: application/fhir+json`. Se [FHIR Task – Oppgave](
 
 ## Uthopp, identitet og representasjon
 
-Avtal startadresse, OIDC-klient, callback/redirect URI og miljø med NHN. Utfylleren starter autorisasjonsflyten mot [Helsenorge-innlogging](https://helsenorge.atlassian.net/wiki/spaces/HELSENORGE/pages/3255500802), validerer sesjon og identitet og finner deretter oppgaven. For ny klient: avklar PAR, Authorization Code, PKCE, state og nonce mot den aktuelle veiledningen, ikke bare mot et generisk OIDC-eksempel. Bind oppgave, innlogget og representert person på serveren. Bruk ikke lenkeparametre som bevis for innbygger eller fullmakt. Vis hvem som fyller ut og hvem skjemaet gjelder. Leverandørens lokale utlogging skal ikke logge brukeren ut av Helsenorge. Appens lokale øvingsvisning utfører ingen OIDC-flyt.
+Avtal startadresse, OIDC-klient, callback/redirect URI og miljø med NHN. Utfylleren starter autorisasjonsflyten mot [Helsenorge-innlogging](https://helsenorge.atlassian.net/wiki/spaces/HELSENORGE/pages/3255500802), validerer sesjon og identitet og finner deretter oppgaven. For ny klient: avklar PAR, Authorization Code, PKCE, state og nonce mot den aktuelle veiledningen, ikke bare mot et generisk OIDC-eksempel. Bind oppgave, innlogget og representert person på serveren. Bruk ikke lenkeparametre som bevis for innbygger eller fullmakt. Vis hvem som fyller ut og hvem skjemaet gjelder. Leverandørens lokale utlogging skal ikke logge brukeren ut av Helsenorge. Appens visning «Sømløst uthopp» viser startadressen og kontrollpunktene, men starter ikke OIDC eller emulerer en innlogging. Kjør den faktiske utfylleren med avtalt OIDC-klient og callback. Du trenger ikke Skjema-scope for selve uthoppstesten.
 
 ## PDF-retur og oppgavestatus
 
