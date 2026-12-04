@@ -1,0 +1,18 @@
+# Testplan for leverandør
+
+Bruk et felles avtalt Test01- eller Test02-oppsett. Opprett en ny forretnings-UUID for hvert nytt scenario. Ved ukjent leveringsstatus: kontroller den eksisterende UUID-en før du prøver på nytt.
+
+| Scenario | Forventet resultat |
+| --- | --- |
+| Lokal øving uten nøkler | Skjema, PDF og FHIR JSON virker. Ingen nettbasert innsending, ingen påstått kvittering. |
+| Task med gyldig testmottaker, avsender og URL | Positiv API-respons og riktig oppgave i Helsenorge. Registrer HTTP-status, korrelasjons-ID og forretnings-ID, uten persondata. |
+| Feil fokus / manglende HTTPS / feil start-origin | Lokal validering eller innsending sperres. Ingen utgående POST. |
+| Uthopp med eksisterende Helsenorge-sesjon | Avtalt testutfyller åpner riktig skjema direkte. Status er ikke «Utført» bare fordi lenken åpnes. |
+| Representasjon tillatt | OIDC-konteksten samsvarer med oppgaven. Bevar forskjellen på innlogget og representert i UI og dokument. Kontroller også negativt tilfelle uten fullmakt i leverandørens testløsning. |
+| Formidle ferdig svar | Avtalt aktør mottar skjemasvaret fra leverandøren. Bekreft dette separat fra PDF. |
+| PDF med samme Task-ID og person | Skjema API tar imot `DocumentReference`; kontroller «Utført» og riktig, lesbar PDF-kopi. |
+| PDF med feil miljø/person/UUID eller manglende Skjema-tilgang | Appen eller test-API avviser. Ingen positiv status i klienten, og ingen kopi hos feil innbygger. |
+| Nettbrudd, timeout, avvisning, gjentatt POST | Skill sikker avvisning fra ukjent levering. Etter timeout: avstem Task/PDF før nye kall. Kontroller at testklienten ikke gjentar POST automatisk utover eksplisitt DPoP nonce-utfordring. |
+| Testmottaker ikke aktiv eller klient ikke koblet opp | Tolk OperationOutcome og korrelasjons-ID. Lokal validering og vellykket TTT-token er ikke det samme som godkjent levering. |
+
+Lokal regresjon kan kjøres uten nøkler. Ingen reell ende-til-ende-kjøring er dokumentert her.

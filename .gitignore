@@ -1,0 +1,29 @@
+# Lokal konfigurasjon
+.env
+.env.*
+!.env.example
+
+# Operativsystemfiler
+.DS_Store
+Thumbs.db
+node_modules/
+dist/
+secrets/
+*.pem
+*.key
+*.jwk
+*.p12
+*.pfx
+*.keystore
+*.log
+*.sarif
+__pycache__/
+*.pyc
+coverage/
+test-results/
+.tools/
+bin/
+obj/
+.vs/
+*.user
+artifacts/
