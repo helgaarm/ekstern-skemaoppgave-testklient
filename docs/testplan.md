@@ -9,6 +9,7 @@ Bruk et felles avtalt Test01- eller Test02-oppsett. Opprett en ny forretnings-UU
 | Feil fokus / manglende HTTPS / feil start-origin | Lokal validering eller innsending sperres. Ingen utgående POST. |
 | Sømløst OIDC-uthopp med eksisterende Helsenorge-sesjon | Start fra oppgaven i Helsenorge, ikke ved å lime inn URL-en. Leverandørens OIDC-flyt ender på den registrerte callbacken, og riktig eksternt skjema åpnes uten ny manuell innlogging. Helsenorges skjemautfyller skal ikke åpnes. Status er ikke «Utført» bare fordi lenken åpnes. Skjema-scope er ikke nødvendig for denne testen. |
 | Representasjon tillatt | OIDC-konteksten samsvarer med oppgaven. Bevar forskjellen på innlogget og representert i UI og dokument. Kontroller også negativt tilfelle uten fullmakt i leverandørens testløsning. |
+| Bytte av representasjon mellom to uthopp | Byt person i Helsenorge mens leverandørens fane/økt fremdeles er åpen. Det nye uthoppet skal starte ny OIDC-flyt, vise ny representert person og aldri åpne skjemaet med den forrige personens tilgang. |
 | Formidle ferdig svar | Avtalt aktør mottar skjemasvaret fra leverandøren. Bekreft dette separat fra PDF. |
 | PDF med samme Task-ID og person | Skjema API tar imot `DocumentReference`; kontroller «Utført» og riktig, lesbar PDF-kopi. |
 | PDF med feil miljø/person/UUID eller manglende Skjema-tilgang | Appen eller test-API avviser. Ingen positiv status i klienten, og ingen kopi hos feil innbygger. |
