@@ -31,6 +31,7 @@ npm run build
 npm start
 ```
 
+- [Eksempelkode for leverandører](docs/eksempelkode.md): kjørbar Node.js-mapping, C# med Firely og pseudokode for leverandørens OIDC-uthopp.
 - [Integrasjonsguide](docs/integrasjonsguide.md): Task, uthopp, to separate returer, HelseID, felt og åpne punkter.
 - [Testplan](docs/testplan.md): forventede resultater, representasjon, feil, duplikater og verifisering i Helsenorge.
 - [Sikkerhet](SECURITY.md): testdata, lokale nøkler og begrensninger.

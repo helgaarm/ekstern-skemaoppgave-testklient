@@ -23,6 +23,8 @@ sequenceDiagram
 
 ## Oppgave
 
+Vil du bruke koden i eget system? Se [eksempelkode for leverandører](eksempelkode.md).
+
 Bruk JSON med `Content-Type: application/fhir+json`. Se [FHIR Task – Oppgave](https://helsenorge.atlassian.net/wiki/spaces/HELSENORGE/pages/742948883) og [Oppgave API](https://helsenorge.atlassian.net/wiki/spaces/HELSENORGE/pages/2109734913).
 
 | Felt | I denne flyten |
