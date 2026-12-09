@@ -2,6 +2,11 @@
 .env
 .env.*
 !.env.example
+.npmrc
+.netrc
+_netrc
+.aws/
+.ssh/
 
 # Operativsystemfiler
 .DS_Store
@@ -21,6 +26,11 @@ __pycache__/
 *.pyc
 coverage/
 test-results/
+playwright-report/
+blob-report/
+ekstern-skjemaoppgave-test*.json
+DocumentReference.json
+syntetisk-skjema.pdf
 .tools/
 bin/
 obj/

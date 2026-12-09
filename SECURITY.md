@@ -5,4 +5,7 @@
 - Operatøren bekrefter testdata; en sifferkontroll kan **ikke** avgjøre om noen er syntetisk. Bruk [NHNs syntetiske testpopulasjon](https://utviklerportal.nhn.no/informasjonstjenester/syntpop/brukerdokumentasjon/veiledninger) og kontroller aktiv status i valgt miljø.
 - API-mål er faste. Nettadressen i Task er ikke et serverkall fra appen; den skal være godkjent for leverandørens testløsning. Ikke legg personidentifikator, token, andre hemmeligheter eller skjemasvar i startlenken.
 - Øktsperren hindrer gjentatte POST-er etter positivt svar eller ukjent levering i samme økt. Den er ikke varig idempotens. Kontroller Helsenorge før ny innsending, særlig etter omstart, tidsavbrudd eller bortfall av nettleserøkten.
-- Bruk GitHubs private sårbarhetsrapportering hvis aktivert. Ikke opprett offentlige saker med nøkler, persondata eller ikke-offentlig NHN-informasjon.
+
+## Rapporter en sårbarhet
+
+Send en [privat sårbarhetsrapport til vedlikeholderen](https://github.com/helgaarm/ekstern-skemaoppgave-testklient/security/advisories/new). Oppgi berørt versjon eller commit og beskriv konsekvensen. Bruk syntetiske data og utelat nøkler, token og personopplysninger fra rapporten.
