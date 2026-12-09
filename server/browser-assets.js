@@ -1,5 +1,6 @@
 import express from 'express';
 import path from 'node:path';
+import browserConfig from '../vite.config.js';
 
 // The browser needs only frontend sources and their dependencies. In particular,
 // Vite's default workspace-wide file access must not include secrets/ or server/.
@@ -11,7 +12,7 @@ export async function attachBrowserAssets(app, { root, dev = false }) {
   }
   const { createServer } = await import('vite');
   const vite = await createServer({
-    root, configFile: false, publicDir: false, envPrefix: [], appType: 'spa',
+    ...browserConfig, root, configFile: false, appType: 'spa',
     server: {
       middlewareMode: true, hmr: false, ws: false, cors: false,
       fs: {

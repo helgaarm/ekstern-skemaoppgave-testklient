@@ -4,11 +4,22 @@ import http from 'node:http';
 import { once } from 'node:events';
 import { mkdtemp, mkdir, writeFile, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
+import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import { createApp } from '../server/app.js';
 import { attachBrowserAssets } from '../server/browser-assets.js';
 
 const marker = 'SYNTHETIC_PRIVATE_FILE_MUST_NOT_BE_SERVED';
+
+test('production Vite config excludes the public directory and client environment variables', async () => {
+  const { resolveConfig } = await import('vite');
+  const root = fileURLToPath(new URL('../', import.meta.url));
+  const config = await resolveConfig({ root }, 'build');
+  assert.ok(!config.publicDir);
+  assert.equal(config.envDir, false);
+  assert.deepEqual(config.envPrefix, []);
+});
+
 function rawRequest(url, headers) {
   return new Promise((resolve, reject) => {
     http.get(url, { headers }, res => {
